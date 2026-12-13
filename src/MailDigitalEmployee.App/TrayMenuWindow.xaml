@@ -1,0 +1,29 @@
+<Window x:Class="MailDigitalEmployee.App.TrayMenuWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="邮箱助手 · 托盘" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" SizeToContent="WidthAndHeight" ShowInTaskbar="False" ShowActivated="False" Topmost="True" FontFamily="Segoe UI Variable, Microsoft YaHei UI" FontSize="13" PreviewKeyDown="Menu_KeyDown">
+ <Window.Resources>
+  <SolidColorBrush x:Key="TraySurfaceBrush" Color="#FAFAFC"/><SolidColorBrush x:Key="TrayInkBrush" Color="#25262C"/><SolidColorBrush x:Key="TrayMutedBrush" Color="#686B75"/><SolidColorBrush x:Key="TrayHoverBrush" Color="#E8EAEE"/><SolidColorBrush x:Key="TrayHairlineBrush" Color="#1F000000"/><SolidColorBrush x:Key="TrayFocusBrush" Color="#637B80"/>
+  <Style x:Key="TrayRow" TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource TrayInkBrush}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="12,0"/><Setter Property="Height" Value="36"/><Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Row" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource TrayHoverBrush}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource TrayHoverBrush}"/><Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource TrayFocusBrush}"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Row" Property="Opacity" Value="0.65"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border Padding="12">
+  <Border x:Name="Surface" Width="264" Background="{DynamicResource TraySurfaceBrush}" CornerRadius="16" Padding="8" BorderBrush="{DynamicResource TrayHairlineBrush}" BorderThickness="1">
+   <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.16" Color="#182028"/></Border.Effect>
+   <StackPanel>
+    <Grid Margin="8,8,4,12"><Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+     <Image Source="pack://application:,,,/MailDigitalEmployee.App;component/Assets/AppLogo.png" Width="28" Height="28" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <StackPanel Grid.Column="1"><TextBlock Text="邮箱助手" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TrayInkBrush}"/><TextBlock x:Name="RuntimeText" Text="后台运行中" FontSize="11" Margin="0,4,0,0" Foreground="{DynamicResource TrayMutedBrush}"/></StackPanel>
+     <Button Grid.Column="2" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10" Width="28" Height="28" Padding="0" Style="{StaticResource TrayRow}" Click="Dismiss_Click" AutomationProperties.Name="关闭托盘菜单" ToolTip="关闭菜单，不退出程序"/>
+    </Grid>
+    <TextBlock x:Name="ModeText" Text="仅本机 · 待完成 0 项" Margin="12,0,12,12" FontSize="11" Foreground="{DynamicResource TrayMutedBrush}"/>
+    <Border Height="1" Background="{DynamicResource TrayHairlineBrush}" Margin="8,0,8,6"/>
+    <Button x:Name="OpenButton" Tag="open" Style="{StaticResource TrayRow}" Click="Action_Click" AutomationProperties.Name="打开邮箱助手"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="打开邮箱助手" VerticalAlignment="Center"/></Grid></Button>
+    <Button x:Name="SettingsButton" Tag="settings" Style="{StaticResource TrayRow}" Click="Action_Click" AutomationProperties.Name="打开设置"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="设置…" VerticalAlignment="Center"/><TextBlock Grid.Column="2" Text="Ctrl+," Foreground="{DynamicResource TrayMutedBrush}" FontSize="11" VerticalAlignment="Center"/></Grid></Button>
+    <Button x:Name="TrayLockButton" Tag="lock" Style="{StaticResource TrayRow}" Click="Action_Click" AutomationProperties.Name="立即锁定邮箱助手"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="立即锁定" VerticalAlignment="Center"/></Grid></Button>
+    <Border Height="1" Background="{DynamicResource TrayHairlineBrush}" Margin="8,6"/>
+    <Button x:Name="QuitButton" Tag="quit" Style="{StaticResource TrayRow}" Click="Action_Click" AutomationProperties.Name="退出邮箱助手"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="退出邮箱助手" VerticalAlignment="Center"/></Grid></Button>
+    <TextBlock Text="退出后将停止后台任务" Foreground="{DynamicResource TrayMutedBrush}" FontSize="10" Margin="12,8,12,6"/>
+   </StackPanel>
+  </Border>
+ </Border>
+</Window>

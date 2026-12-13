@@ -1,0 +1,49 @@
+<UserControl x:Class="MailDigitalEmployee.App.DashboardView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/><Setter Property="CornerRadius" Value="14"/><Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="20"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style x:Key="Metric" TargetType="TextBlock"><Setter Property="FontSize" Value="29"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,9,0,5"/></Style>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{DynamicResource CanvasBrush}"><StackPanel Margin="26,24">
+  <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel><TextBlock Text="Token 用量" FontSize="26" FontWeight="SemiBold"/><TextBlock x:Name="DashboardSubtitle" Text="本机模型消耗 · 额度保护与调用记录" Style="{StaticResource Label}" Margin="0,7,0,0"/></StackPanel>
+   <Button Content="刷新用量" Grid.Column="1" VerticalAlignment="Center" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderThickness="0" Click="Refresh_Click"/>
+  </Grid>
+  <UniformGrid Columns="4" Margin="0,0,0,20">
+   <Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><TextBlock Text="今日 Token" Style="{StaticResource Label}"/><TextBlock x:Name="TodayTokens" Text="0" Style="{StaticResource Metric}" Foreground="{DynamicResource AccentBrush}"/><TextBlock x:Name="TodayDetail" Text="输入 0 · 输出 0" Style="{StaticResource Label}"/></StackPanel></Border>
+   <Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><TextBlock Text="本周 Token" Style="{StaticResource Label}"/><TextBlock x:Name="WeekTokens" Text="0" Style="{StaticResource Metric}"/><TextBlock Text="周一至今 · 北京时间" Style="{StaticResource Label}"/></StackPanel></Border>
+   <Border Style="{StaticResource Card}" Margin="0,0,12,0"><StackPanel><TextBlock Text="本月 Token" Style="{StaticResource Label}"/><TextBlock x:Name="MonthTokens" Text="0" Style="{StaticResource Metric}"/><TextBlock x:Name="MonthCalls" Text="0 次请求" Style="{StaticResource Label}"/></StackPanel></Border>
+   <Border Style="{StaticResource Card}"><StackPanel><TextBlock x:Name="RangeRequestsLabel" Text="近 7 天请求" Style="{StaticResource Label}"/><TextBlock x:Name="RangeRequests" Text="0" Style="{StaticResource Metric}" Foreground="{DynamicResource InkBrush}"/><TextBlock x:Name="RangeEstimates" Text="0 次估算/预留" Style="{StaticResource Label}"/></StackPanel></Border>
+  </UniformGrid>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Card}" Margin="0,0,18,0"><StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="用量趋势" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="TrendCaption" Style="{StaticResource Label}" Margin="0,6,0,0"/></StackPanel>
+     <Border Grid.Column="1" Background="{DynamicResource CanvasBrush}" CornerRadius="8" Padding="3" VerticalAlignment="Top"><StackPanel Orientation="Horizontal"><Button x:Name="SevenDaysButton" Content="近 7 天" Padding="10,6" BorderThickness="0" Click="SevenDays_Click"/><Button x:Name="ThirtyDaysButton" Content="近 30 天" Padding="10,6" BorderThickness="0" Click="ThirtyDays_Click"/></StackPanel></Border>
+    </Grid>
+    <TextBlock x:Name="RangeTotal" Text="0 Token" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,18,0,8"/>
+    <UniformGrid x:Name="TrendBars" Columns="7" Rows="1" Height="160"/>
+    <UniformGrid x:Name="TrendAxis" Columns="5" Rows="1" Visibility="Collapsed"/>
+    <Border Background="{DynamicResource AccentSubtleBrush}" CornerRadius="8" Padding="12" Margin="0,16,0,0"><TextBlock x:Name="UsageNotice" TextWrapping="Wrap" Foreground="{DynamicResource AccentBrush}" FontSize="11"/></Border>
+   </StackPanel></Border>
+   <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top"><StackPanel>
+    <TextBlock Text="每日额度保护" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="BudgetStatus" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,10,0,10"/>
+    <ProgressBar x:Name="BudgetProgress" Height="7" Maximum="100" Background="{DynamicResource ControlBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"/>
+    <CheckBox x:Name="BudgetEnabled" Content="启用每日上限" Margin="0,17,0,10" IsChecked="True"/>
+    <TextBox x:Name="DailyLimitBox" Text="100000000" ToolTip="每日累计 Token 保护上限，不是单次输出或已购余额"/><Button x:Name="SaveBudgetButton" Content="保存额度" Click="SaveBudget_Click" Background="{DynamicResource PrimaryBrush}" Foreground="White" BorderThickness="0" Margin="0,10,0,0"/>
+    <TextBlock Text="新安装默认每日 1 亿 Token；这是累计保护上限，不是实际用量或已购余额。单次输出另在模型接入中设置，默认 4096。" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+    <TextBlock Text="调高并保存后会重新检查邮件；忙碌时结束后执行。北京时间零点重置，仍按新上限预留；不影响 To Do 同步。" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+    <Button Content="重试失败邮件一次" Click="Retry_Click" Margin="0,14,0,0"/>
+    <TextBlock Text="仅主动重试，仍受每日额度限制。" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    <Button Content="导出脱敏诊断" Click="ExportDiagnostics_Click" Margin="0,14,0,0"/><TextBlock Text="不包含邮件正文或登录信息。旧记录无法补回结束原因。" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+   </StackPanel></Border>
+  </Grid>
+  <Border Style="{StaticResource Card}" Margin="0,20,0,0"><StackPanel>
+   <TextBlock Text="调用明细" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="CallsCaption" Text="当前日期范围 · 最近 100 条" Style="{StaticResource Label}" Margin="0,7,0,12"/>
+   <DataGrid x:Name="CallsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" BorderThickness="0" RowHeight="34" MaxHeight="265" Background="{DynamicResource SurfaceBrush}"><DataGrid.Columns><DataGridTextColumn Header="时间 北京时间" Binding="{Binding Time}" Width="145"/><DataGridTextColumn Header="用途" Binding="{Binding Purpose}" Width="85"/><DataGridTextColumn Header="模型" Binding="{Binding Model}" Width="170"/><DataGridTextColumn Header="Token" Binding="{Binding Tokens}" Width="85"/><DataGridTextColumn Header="口径" Binding="{Binding Basis}" Width="85"/><DataGridTextColumn Header="结果" Binding="{Binding Status}" Width="185"/></DataGrid.Columns></DataGrid>
+   <TextBlock Text="仅记录本机新版开始后的模型请求，不含历史账单和其他软件的消耗；不记录 API Key 或邮件正文。" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+   <TextBlock x:Name="DashboardMessage" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Margin="0,10,0,0"/>
+  </StackPanel></Border>
+ </StackPanel></ScrollViewer>
+</UserControl>

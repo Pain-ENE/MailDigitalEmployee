@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MailDigitalEmployee.App/MailDigitalEmployee.App.csproj" />
+  </Folder>
+</Solution>

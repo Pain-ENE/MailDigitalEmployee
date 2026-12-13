@@ -1,0 +1,44 @@
+<UserControl x:Class="MailDigitalEmployee.App.QuantumConnectionView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Padding="22" Margin="0,0,0,14"><StackPanel>
+   <DockPanel><Border DockPanel.Dock="Right" Background="{DynamicResource AccentSubtleBrush}" CornerRadius="10" Padding="10,5"><TextBlock x:Name="Badge" FontSize="12" Text="未启用"/></Border><TextBlock Text="量子密信" FontSize="22" FontWeight="SemiBold"/></DockPanel>
+   <TextBlock Text="邮箱助手直接连接，无需安装 OpenClaw" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,8,0,20" TextWrapping="Wrap"/>
+   <CheckBox x:Name="EnabledBox" Content="开启量子密信通知" Click="Enable_Click"/>
+   <TextBlock Text="1  接入智能助理" FontSize="15" FontWeight="SemiBold" Margin="0,20,0,12"/>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="AppID（按平台原值填写）"/><TextBox x:Name="AppIdBox" Margin="0,6,0,0" AutomationProperties.Name="量子密信智能助理 AppID，可含字母和连字符"/></StackPanel>
+    <StackPanel Grid.Column="2"><TextBlock Text="AppSecret"/><PasswordBox x:Name="SecretBox" Margin="0,6,0,0" AutomationProperties.Name="量子密信智能助理 AppSecret"/></StackPanel>
+   </Grid>
+   <TextBlock Text="普通连接只需 AppID / AppSecret；quantumAccount 用于量子加密，本版暂不使用。点击下方按钮将开启服务并尝试连接，密钥在本机加密保存。" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,16"/>
+   <WrapPanel><Button x:Name="ConnectButton" Content="保存并连接" Click="Connect_Click" Background="{DynamicResource PrimaryBrush}" Foreground="White" Margin="0,0,8,0"/><Button x:Name="StopButton" Content="停用服务" Click="Stop_Click"/></WrapPanel>
+   <TextBlock x:Name="StatusText" Text="尚未连接" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite"/>
+   <Border Background="{DynamicResource AccentSubtleBrush}" CornerRadius="10" Padding="12" Margin="0,14,0,0"><StackPanel>
+    <TextBlock Text="最近接收" FontWeight="SemiBold"/>
+    <TextBlock x:Name="ReceiveText" Text="本次连接尚无接收记录。可从电脑或手机端私聊发送“周报”，观察此处变化。" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" AutomationProperties.LiveSetting="Polite"/>
+   </StackPanel></Border>
+  </StackPanel></Border>
+  <Border x:Name="SharingCard" Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Padding="22" Margin="0,0,0,14"><StackPanel>
+   <TextBlock Text="消息保护与共享" FontSize="17" FontWeight="SemiBold"/>
+   <TextBlock Text="当前版本发送普通消息，使用 HTTPS / WSS 传输保护，但不是量子加密。加密消息不解析，也不降级回复。涉密内容请勿外发。" TextWrapping="Wrap" FontSize="13" Margin="0,10,0,14" Foreground="{DynamicResource InkBrush}"/>
+   <CheckBox x:Name="OrdinaryBox" Content="允许发送普通消息（非量子加密）"/>
+   <CheckBox x:Name="ReportsBox" Content="自动发送已启用的周期报告" Margin="0,12,0,0"/>
+   <CheckBox x:Name="ChatTasksBox" Content="识别本人私聊，按当前待办模式添加" Margin="0,12,0,0"/>
+   <TextBlock Text="仅处理已绑定本人发送的普通文字。通过安全检查后，单条消息交给已配置的模型识别。" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,6,0,0"/>
+   <CheckBox x:Name="SecurityBox" Content="发现邮件风险时发送脱敏提醒" Margin="0,12,0,0"/>
+   <CheckBox x:Name="TitlesBox" Content="允许报告包含任务标题（可能含业务信息）" Margin="0,12,0,0"/>
+   <TextBlock Text="默认仅数量与日期，不含邮件正文、备注、附件或发件人。首次使用先确认共享范围，再在下方绑定本人。" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,12,0,0"/>
+  </StackPanel></Border>
+  <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Padding="22" Margin="0,0,0,14"><StackPanel>
+   <TextBlock Text="2  绑定本人，3  测试送达" FontSize="17" FontWeight="SemiBold"/>
+   <TextBlock x:Name="OwnerText" Text="未绑定 · 不会发送工作数据" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,8,0,14" TextWrapping="Wrap"/>
+   <WrapPanel><Button x:Name="BindButton" Content="生成绑定码" Click="Bind_Click" Margin="0,0,8,0" ToolTip="连接并保存普通消息授权后可以绑定本人" ToolTipService.ShowOnDisabled="True"/><Button x:Name="TestButton" Content="发送测试通知" Click="Test_Click" Margin="0,0,8,0" ToolTip="连接、保存普通消息授权并绑定本人后可以测试" ToolTipService.ShowOnDisabled="True"/><Button x:Name="UnbindButton" Content="解除绑定" Click="Unbind_Click"/></WrapPanel>
+   <Border x:Name="BindingPanel" Visibility="Collapsed" Background="{DynamicResource AccentSubtleBrush}" CornerRadius="12" Padding="16" Margin="0,16,0,0"><StackPanel>
+    <TextBlock Text="在自己的量子密信中，与智能助理私聊发送：" FontSize="13" TextWrapping="Wrap"/>
+    <TextBox x:Name="CodeBox" IsReadOnly="True" FontSize="21" FontWeight="SemiBold" Margin="0,8,0,8" AutomationProperties.Name="量子密信一次性绑定指令"/>
+    <TextBlock Text="请用普通消息发送；绑定码 5 分钟有效，不要转发。" FontSize="12" TextWrapping="Wrap"/>
+   </StackPanel></Border>
+   <TextBlock x:Name="Feedback" Text="平台接收确认不代表本人已读，请在客户端核对测试通知。" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,12,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+   <TextBlock Text="本人可发送「待办」「周报」「月报」或「告警」，也可以问「本周还有哪些待办」。" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+  </StackPanel></Border>
+ </StackPanel>
+</UserControl>

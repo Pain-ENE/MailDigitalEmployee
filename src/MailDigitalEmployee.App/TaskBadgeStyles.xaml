@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:models="clr-namespace:MailDigitalEmployee.App.Models">
+  <Style x:Key="TaskBadge" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Synced}"><Setter Property="Background" Value="{DynamicResource InfoSubtleBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Completed}"><Setter Property="Background" Value="{DynamicResource SuccessSubtleBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Filtered}"><Setter Property="Background" Value="{DynamicResource WarningSubtleBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Ignored}"><Setter Property="Background" Value="{DynamicResource ControlBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.NoAction}"><Setter Property="Background" Value="{DynamicResource ControlBrush}"/></DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="TaskBadgeLabel" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Synced}"><Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Completed}"><Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Filtered}"><Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.Ignored}"><Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/></DataTrigger>
+      <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ActionItemStatus.NoAction}"><Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/></DataTrigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>邮箱助手接入指引</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#f5f5f7;--panel:#fff;--ink:#202125;--muted:#515961;--accent:#086657;--line:#dbe0e4}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+    main{width:min(870px,calc(100% - 36px));margin:60px auto 72px}
+    header{margin:0 0 30px} h1{font-size:clamp(32px,6vw,50px);line-height:1.17;margin:0;letter-spacing:-.025em}
+    h2{font-size:22px;line-height:1.35;margin:0 0 12px;letter-spacing:-.014em}
+    h3{font-size:17px;margin:22px 0 6px}
+    p{margin:9px 0} ol,ul{margin:8px 0;padding-left:1.45rem} li+li{margin-top:6px}
+    .lead{font-size:18px;color:var(--muted);margin-top:12px}
+    nav{display:flex;flex-wrap:wrap;gap:7px 10px;margin:22px 0 0}
+    nav a{padding:5px 11px;border:1px solid var(--line);border-radius:100px;text-decoration:none;min-height:32px}
+    section{background:var(--panel);padding:28px;margin:0 0 14px;border-radius:15px;scroll-margin-top:14px}
+    a{color:var(--accent);text-underline-offset:.18em} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    small,.links{font-size:13px;color:var(--muted)} .links{margin-top:14px}
+    code{overflow-wrap:anywhere;font-size:.92em}
+    @media(max-width:520px){main{margin-top:33px}section{padding:20px}}
+    @media(prefers-color-scheme:dark){:root{--bg:#17181a;--panel:#232529;--ink:#f1f3f5;--muted:#c0c7ce;--accent:#8bdfca;--line:#4a5057}}
+    @media print{body,section{background:#fff;color:#151515} main{width:100%;margin:0} section{padding:14px 0;break-inside:avoid} nav{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>邮箱助手接入指引</h1>
+    <p class="lead">先连接邮箱。自动分析、跨设备同步和机器人通知按需开启。</p>
+    <small>适用于 Windows 1.16.0</small>
+    <nav aria-label="配置目录">
+      <a href="#mail">邮箱</a><a href="#model">AI 分析</a><a href="#microsoft">微软待办</a>
+      <a href="#mobile">iPhone 与鸿蒙</a><a href="#bots">机器人与通知</a><a href="#reports">工作总结</a>
+    </nav>
+  </header>
+  <section id="mail">
+    <h2>邮箱 · 必选</h2>
+    <ol>
+      <li>向邮箱服务商或单位管理员确认已开启 IMAP，取得完整邮箱地址、服务器、端口、加密方式和客户端授权码。QQ 邮箱预设为 <code>imap.qq.com:993</code>，腾讯企业邮预设为 <code>imap.exmail.qq.com:993</code>，两者均用 SSL/TLS。其他邮箱按管理员提供的参数填写。</li>
+      <li>在「设置 → 邮箱接入」选类型并填写。点击「测试并保存邮箱」。授权码通常在邮箱网页端生成，企业邮箱可能需要管理员放行。</li>
+      <li>打开「收件箱」，点「刷新邮件」。选一封邮件阅读，在详情中确认标题并加入本机待办。可在「邮件轮询」设置检查间隔。</li>
+    </ol>
+    <p>仅配置邮箱即可使用上述功能。待办和邮件历史保存在本机。</p>
+  </section>
+  <section id="model">
+    <h2>模型 · 可选</h2>
+    <p>从模型服务商获取 OpenAI 兼容的 API Base URL、模型名和 API Key。输入 API 根地址，例如 <code>https://api.example.com/v1</code>，软件会拼接 <code>/chat/completions</code>。服务支持免鉴权时可以留空 API Key。</p>
+    <ol>
+      <li>打开「设置 → 模型接入」，填写并测试。需要自动分析时打开「启用模型分析」，保存后刷新收件箱。</li>
+      <li>首轮可以先保持人工审核。需要自动建待办时，再到「待办与同步」打开自动处理。可在「Token 用量」设置每日限额。</li>
+      <li>机器人私聊转待办也使用这套模型。读取邮件、手动待办、固定指令查询和本机工作总结均可独立使用。</li>
+    </ol>
+  </section>
+  <section id="microsoft">
+    <h2>Microsoft To Do · 可选</h2>
+    <ol>
+      <li>通过 <a href="https://entra.microsoft.com/">Microsoft Entra 管理中心</a>进入「应用注册 → 新注册」，账户类型选「仅限个人 Microsoft 账户」或其他明确支持个人账户的类型。没有可用目录或注册权限时，请管理员提供符合该账户类型的应用 Client ID。</li>
+      <li>在「身份验证」添加「移动和桌面应用程序」平台，填入 <code>http://localhost</code>。在「API 权限」添加 Microsoft Graph <strong>委托的</strong> <code>Tasks.ReadWrite</code>。桌面应用只填写 Client ID。</li>
+      <li>把「应用程序（客户端）ID」填入「设置 → 待办与同步」，填写目标清单并用个人微软账户授权。需要双向同步时选择「本机 + 微软」，只在这台电脑使用时选择「仅本机」。</li>
+    </ol>
+    <p class="links"><a href="https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app">Entra 注册</a> · <a href="https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/default-reply-uri">桌面回调地址</a> · <a href="https://learn.microsoft.com/en-us/graph/permissions-reference">Graph 权限</a></p>
+  </section>
+  <section id="mobile">
+    <h2>在 iPhone 和鸿蒙设备上查看 · 可选</h2>
+    <h3>iPhone</h3>
+    <p>在「设置 → App → 提醒事项 → 提醒事项账户」添加相同的 Outlook.com 或 Microsoft Exchange 账户。账户提供「提醒事项」开关时，将其打开并查看工作清单。适用性以该账户与清单在真机上的显示为准。</p>
+    <h3>鸿蒙</h3>
+    <p>华为曾为部分旧机型提供通过 Exchange 登录、刷新邮箱后同步任务到「备忘录」的方式。华为针对部分 HarmonyOS 4.x 机型的说明也明确，改走华为电子邮件的 Outlook 登录入口只支持收发邮件。尚未找到适用于鸿蒙 5/6 的通用官方方案，能让微软待办和系统「备忘录 → 待办」互通。</p>
+    <p>可在设备浏览器尝试打开 <a href="https://to-do.office.com/">Microsoft To Do 网页版</a>，用同一微软账号查看和完成任务。</p>
+    <p>Apple 和鸿蒙的独立接口列为预留，当前无需申请 Apple 或华为应用 ID、密钥或 API。</p>
+    <p class="links"><a href="https://support.apple.com/en-ie/guide/iphone/iph8739025dd/27/ios/27">Apple 提醒事项账户</a> · <a href="https://consumer.huawei.com/cn/support/content/zh-cn15823207/">华为旧版 Exchange 待办</a> · <a href="https://consumer.huawei.com/cn/support/content/zh-cn16020393/">华为登录方式与同步限制</a></p>
+  </section>
+  <section id="bots">
+    <h2>QQ、量子密信和微信 · 分别选配</h2>
+    <h3>QQ 机器人</h3>
+    <p>登录 <a href="https://q.qq.com/">QQ 开放平台</a>创建机器人，取得 AppID 和 AppSecret。确认单聊消息权限与 <code>C2C_MESSAGE_CREATE</code> 事件，按平台提示设置测试范围和 IP 白名单。应用使用 <code>api.bot.qq.com</code> 的授权、官方网关和单聊发送接口。</p>
+    <h3>量子密信智能助理</h3>
+    <p>参照<a href="https://imtwo.zdxlz.com/im_h5/openClaw/doc/openclaw-integration">量子密信智能助理说明</a>，在客户端创建助理并取得 AppID 和 AppSecret，按原值填写。邮箱助手使用平台 OAuth 与 <code>wss://imtwo.zdxlz.com/open-apis/v1/events/stream</code> 收事件，平台地址内置。当前使用普通消息，需要单独允许；无需安装 OpenClaw 或配置 <code>quantumAccount</code>。</p>
+    <h3>绑定本人并验证</h3>
+    <ol>
+      <li>在「设置 → 机器人与通知」选择对应渠道，填写凭据并点击「保存并连接」。量子密信先确认允许普通消息。</li>
+      <li>生成绑定码，在本人账号与机器人的私聊中发送。界面显示已绑定后，发送测试通知，并在客户端确认收到。</li>
+      <li>按需开启周报、风险提示或私聊转待办。私聊转待办需要模型，新增任务遵循当前待办模式。输入「11月21日上午九点有培训，请提醒我参加」可测试。</li>
+    </ol>
+    <h3>个人微信机器人</h3>
+    <ol>
+      <li>打开「设置 → 机器人与通知 → 微信 → 扫码绑定」，用本人微信扫码并确认。若微信显示验证码，在邮箱助手填入后提交。无需预先配置 AppID、AppSecret 或安装 OpenClaw。</li>
+      <li>在个人微信向机器人发送「帮助」，收到回复后可在邮箱助手点击「发送测试」。还可查询「待办」「周报」「月报」「告警」。</li>
+      <li>可选开启「识别本人私聊」和「发送周报摘要到微信」。周报摘要只包含统计。主动发送需要已建立的会话，如果微信拒绝，请先在本人微信向机器人发一条消息。</li>
+    </ol>
+    <p class="links"><a href="https://github.com/Tencent/openclaw-weixin/blob/main/docs/protocol_zh_CN.md">微信 ClawBot 协议文档</a></p>
+    <p>在本人私聊中，可直接问「明天有啥事要做」「这两天手头还有啥」或「明天到周五有哪些待办」。已启用的模型识别意图和北京时间范围，邮箱助手查询已有待办、隐藏命中本机安全规则的标题，并把结果发回私聊。模型只收到当前消息和日期信息。未启用模型时支持「明天有哪些待办」等常见问法。私聊新建待办由各渠道的开关控制。</p>
+    <p>机器人凭据与邮箱授权码、模型 Key、微软 Client ID 是不同的值。只在相应设置页填写。</p>
+  </section>
+  <section id="reports">
+    <h2>本机工作总结 · 可选</h2>
+    <p>在「设置 → 工作总结」选择周期、生成时间和保存目录。开启相应发送渠道并完成账号绑定后，可按设置发送。仅保存在本机时无需账号、API Key 或模型调用。</p>
+    <p><strong>配置完成后</strong>，先刷新邮件，再手动创建一项测试待办。启用其他渠道时逐个验证目标账号与清单。</p>
+  </section>
+</main>
+</body>
+</html>

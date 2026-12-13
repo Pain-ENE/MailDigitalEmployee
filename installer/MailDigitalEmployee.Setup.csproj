@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MailDigitalEmployee.Setup</AssemblyName>
+    <Version>1.24.2</Version>
+    <ApplicationIcon>..\src\MailDigitalEmployee.App\Assets\App.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../Shared/DistributionEdition.cs" Link="DistributionEdition.cs"/></ItemGroup>
+  <ItemGroup>
+    <Page Include="..\src\MailDigitalEmployee.App\Theme.xaml" Link="Theme.xaml" />
+    <EmbeddedResource Include="payload.zip" LogicalName="MailDigitalEmployee.Payload" />
+    <EmbeddedResource Include="Uninstall.ps1" LogicalName="MailDigitalEmployee.Uninstall" />
+  </ItemGroup>
+</Project>

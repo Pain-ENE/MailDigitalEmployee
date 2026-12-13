@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
+    <Version>1.24.2</Version>
+    <Product>邮箱助手</Product>
+    <Title>邮箱助手</Title>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../../Shared/DistributionEdition.cs" Link="DistributionEdition.cs"/></ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms"/><Using Remove="System.Drawing"/>
+    <Resource Include="Assets\AppLogo.png"/><Resource Include="Assets\App.ico"/>
+    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.88.0" />
+    <PackageReference Include="QRCoder" Version="1.8.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\tools\Reset-MailDigitalEmployee.cmd" Link="Reset-MailDigitalEmployee.cmd" CopyToPublishDirectory="PreserveNewest" Condition="'$(DemoEdition)' != 'true'" />
+    <None Include="..\..\tools\Reset-MailDigitalEmployee.ps1" Link="Reset-MailDigitalEmployee.ps1" CopyToPublishDirectory="PreserveNewest" Condition="'$(DemoEdition)' != 'true'" />
+    <None Include="../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\docs\MailboxSetup.html" Link="MailboxSetup.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

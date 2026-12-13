@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="AccentBrush" Color="#7FE0C9" />
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#107F70" />
+  <SolidColorBrush x:Key="AccentSubtleBrush" Color="#253D38" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#252528" />
+  <SolidColorBrush x:Key="SheetBrush" Color="#1C1C1E" />
+  <SolidColorBrush x:Key="CanvasBrush" Color="#151517" />
+  <SolidColorBrush x:Key="SidebarBrush" Color="#1C1C20" />
+  <SolidColorBrush x:Key="InkBrush" Color="#F5F5F7" />
+  <SolidColorBrush x:Key="MutedBrush" Color="#B8B8C1" />
+  <SolidColorBrush x:Key="FieldBrush" Color="#2D2D31" />
+  <SolidColorBrush x:Key="ControlBrush" Color="#343439" />
+  <SolidColorBrush x:Key="LineBrush" Color="#424249" />
+  <SolidColorBrush x:Key="WarningBrush" Color="#F3BD83" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#92DDB0" />
+  <SolidColorBrush x:Key="SuccessSubtleBrush" Color="#243D30" />
+  <SolidColorBrush x:Key="InfoBrush" Color="#A5CDFA" />
+  <SolidColorBrush x:Key="InfoSubtleBrush" Color="#27384C" />
+  <SolidColorBrush x:Key="WarningSubtleBrush" Color="#443625" />
+  <SolidColorBrush x:Key="SwitchOffBrush" Color="#58585F" />
+  <SolidColorBrush x:Key="StatusDotBrush" Color="#96969F" />
+  <SolidColorBrush x:Key="OverlayBrush" Color="#A0000000" />
+  <SolidColorBrush x:Key="ToastBrush" Color="#F72A2A2E" />
+  <SolidColorBrush x:Key="ChartMutedBrush" Color="#376E60" />
+  <SolidColorBrush x:Key="ScrollThumbBrush" Color="#74747F" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#252528" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#343439" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#F5F5F7" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#F5F5F7" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#36574E" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#F5F5F7" />
+</ResourceDictionary>
